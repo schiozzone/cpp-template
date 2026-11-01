@@ -33,3 +33,4 @@ task("fmt")
 		os.execv("clang-format", table.join(args, files))
 	end)
 task_end()
+
