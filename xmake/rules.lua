@@ -8,13 +8,8 @@ rule("template")
 			end
 		end
 		target:data_set("sanitizers", enabled)
-
-		-- /MD links the runtime dynamically, /MT links it statically
-		-- clang-cl's sanitizer runtimes are only built against /MD
-		if is_plat("windows") then
-			target:set("runtimes", not table.empty(enabled) and "MD" or is_mode("debug") and "MDd" or "MT")
-		end
 	end)
+
 	on_config(function (target)
 		import("lib.detect.find_program")
 		local is_msvc = target:has_tool("cxx", "cl")
@@ -45,6 +40,10 @@ rule("template")
 		end
 		if is_plat("macosx") and enabled.leak then
 			raise("sanitizer: macOS has no standalone leak sanitizer")
+		end
+		if enabled.undefined then
+			-- makes it exit with an error instead of just printing
+			target:add("cxxflags", "-fno-sanitize-recover=undefined")
 		end
 
 		-- Compiler flags

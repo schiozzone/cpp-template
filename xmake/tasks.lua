@@ -1,4 +1,4 @@
-local source_dirs = {"include", "src", "entry"}
+local source_dirs = {"include", "src", "entry", "tests"}
 
 -- Applies the clang-tidy config
 task("lint")
@@ -8,13 +8,14 @@ task("lint")
 		import("core.project.project")
 		config.load()
 		os.exec("xmake project -k compile_commands build")
-		local dirs = {"src"}
-		if config.get("entry") then table.insert(dirs, "entry") end
 		local files = {}
-		for _, dir in ipairs(dirs) do
-			table.join2(files, os.files(path.join(dir, "**.cpp")))
+		for _, dir in ipairs(source_dirs) do
+			-- entry and tests only when enabled
+			if (dir ~= "entry" and dir ~= "tests") or config.get(dir) then
+				table.join2(files, os.files(path.join(dir, "**.c")), os.files(path.join(dir, "**.cpp")))
+			end
 		end
-		local filter = "--header-filter=(include/" .. project.name() .. "|src)/.*"
+		local filter = "--header-filter=(include[/\\\\]" .. project.name() .. "|src)[/\\\\].*"
 		os.execv("clang-tidy", table.join({"-p", "build", filter, "--quiet"}, files))
 	end)
 task_end()
@@ -27,7 +28,9 @@ task("fmt")
 		import("core.base.option")
 		local files = {}
 		for _, dir in ipairs(source_dirs) do
-			table.join2(files, os.files(path.join(dir, "**.cpp")), os.files(path.join(dir, "**.hpp")))
+			for _, ext in ipairs({"c", "cpp", "h", "hpp"}) do
+				table.join2(files, os.files(path.join(dir, "**." .. ext)))
+			end
 		end
 		local args = option.get("check") and {"--dry-run", "--Werror"} or {"-i"}
 		os.execv("clang-format", table.join(args, files))

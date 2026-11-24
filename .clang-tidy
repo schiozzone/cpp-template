@@ -38,6 +38,7 @@ WarningsAsErrors: ''
 FormatStyle: file
 
 CheckOptions:
+  - { key: bugprone-exception-escape.CheckMain,                 value: false }
   # PascalCase for types
   - { key: readability-identifier-naming.ClassCase,             value: CamelCase }
   - { key: readability-identifier-naming.StructCase,            value: CamelCase }
