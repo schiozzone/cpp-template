@@ -37,3 +37,22 @@ task("fmt")
 	end)
 task_end()
 
+-- Runs valgrind
+task("memcheck")
+	set_menu({usage = "xmake memcheck", description = "Run the tests under valgrind"})
+	on_run(function ()
+		import("core.project.config")
+		import("core.project.project")
+		if is_host("windows") then raise("memcheck: Valgrind doesn't run on Windows, use WSL") end
+		config.load()
+		if not config.get("tests") then raise("memcheck: tests are off, use --tests=y") end
+		if config.get("sanitizer") ~= "none" then raise("memcheck: Valgrind can't run sanitized binaries") end
+		for _, target in pairs(project.targets()) do
+			if target:get("tests") then
+				os.execv("xmake", {"build", target:name()})
+				os.execv("valgrind", {"--error-exitcode=1", "--leak-check=full", "--errors-for-leak-kinds=definite",
+					target:targetfile()})
+			end
+		end
+	end)
+task_end()

@@ -34,8 +34,9 @@ Checks: >
   -misc-use-internal-linkage,
   -performance-avoid-endl
 
-WarningsAsErrors: ''
+WarningsAsErrors: '*'
 FormatStyle: file
+ExtraArgs: ['-Wno-unused-command-line-argument'] # MSVC adds /c
 
 CheckOptions:
   - { key: bugprone-exception-escape.CheckMain,                 value: false }

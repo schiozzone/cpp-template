@@ -5,7 +5,7 @@ set_project("cpp-template")
 includes("xmake/options.lua", "xmake/rules.lua", "xmake/tasks.lua")
 
 set_languages("c++23")
-add_rules("mode.debug", "mode.release")
+add_rules("mode.debug", "mode.release", "mode.releasedbg")
 add_rules("template")
 add_rules("plugin.compile_commands.autoupdate", {outputdir = "build", lsp = "clangd"})
 
