@@ -2,6 +2,6 @@
 #include <cpp-template/cpp-template.hpp>
 
 int main() {
-    std::println("{0}", sumTo(10));
-    return 0;
+	std::println("{0}", sumTo(10));
+	return 0;
 }
