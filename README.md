@@ -1,3 +1,5 @@
+[![Tests](https://github.com/schiozzone/cpp-template/actions/workflows/test-and-check.yml/badge.svg?branch=main&event=push)](https://github.com/schiozzone/cpp-template/actions/workflows/test-and-check.yml)
+
 # C++ Template
 
 ## Build
